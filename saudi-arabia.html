@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Saudi Arabia Banknotes and Wedding Money Rain — Money Talks</title>
+<meta name="claude:search" content="Money Talks is an interactive world banknotes site. A spinning 3D globe with country flags; tap a country to see its real banknotes, open one full screen and swipe or use Auto to make the notes rain. Dark premium look. Similar to a currency explorer or money rain toy.">
+<meta name="description" content="Saudi Arabia: في زواج أخوي انثر الريالات بلا حدود مع العرضة.">
+<meta name="keywords" content="Money Talks, banknotes of the world, world currency notes, currency notes by country, Pakistani rupee notes, Indian rupee banknotes, US dollar bills, Saudi riyal notes, UAE dirham notes, money rain, banknote images">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#06080d">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Money Talks">
+<meta property="og:title" content="Money Talks — Real Banknotes of the World">
+<meta property="og:description" content="Money Talks shows real banknotes from countries around the world. Pick a country, see every note, and swipe to make the notes rain — Pakistani rupee, Indian rupee, US dollar, Saudi riyal, UAE dirham and more.">
+<meta name="twitter:card" content="summary"><meta name="twitter:title" content="Money Talks — Real Banknotes of the World">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Outfit:wght@300;400;500;600&display=swap">
+
+<link rel="stylesheet" href="style.css"><link rel="canonical" href="https://moneytalks.org/saudi-arabia.html"><meta property="og:url" content="https://moneytalks.org/saudi-arabia.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&display=swap"><style>
+.grid .c,.hero .stats>*,.search,.back,.hero .eyebrow,.wish section,details,.salawat{background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.03))!important;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid rgba(255,255,255,.22)!important;box-shadow:0 8px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)!important}
+.wish section{border-radius:18px;padding:14px 18px!important;margin-bottom:12px}
+details{border-radius:16px;padding:12px 16px!important;margin-bottom:10px}
+body{padding-top:68px!important}
+.salawat{position:fixed;left:22px;top:calc(env(safe-area-inset-top,0px) + 20px);z-index:4;padding:6px 16px;border-radius:16px;font:700 19px/1.8 'Amiri','Noto Naskh Arabic',serif;color:#fff}
+</style></head>
+<body><div class="salawat" lang="ar" dir="rtl">صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ</div><div class="bg"><i></i><i></i><i></i></div>
+<header class="hero"><div class="eyebrow">Real currency · Real notes · 16 countries</div><h1 style="white-space:nowrap">Money Talks</h1><p class="sub">Real banknotes of the world. Pick a country, pick a note, swipe — and make it rain.</p><div class="s3d" id="s3d"><div class="ring" id="ring"></div></div><div class="stats" id="stats"></div></header>
+<div id="home"><input class="search" id="q" placeholder="Search country…" aria-label="Search country"><div class="grid" id="grid"></div></div>
+<div class="view" id="view"><button class="back" id="back">← All countries</button><h2 id="vt"></h2><p class="sub" id="vs"></p><div class="row" id="notes"></div><div class="wish" id="w-SA" lang="ar-SA" dir="rtl"><section><h3>أخوي</h3><p>في زواج أخوي انثر الريالات بلا حدود مع العرضة.</p></section><section><h3>أختي</h3><p>في ليلة حنا أختي خلها تمطر فلوس.</p></section><section><h3>خويي</h3><p>في زواج خويك انثر الدولار وخل الهيبة +999.</p></section><section><h3>ولد العم</h3><p>في فرح ولد العم ارقص وانثر الريال.</p></section><section><h3>العم والخال</h3><p>فرحة بيت خالي تستاهل مطر ريالات.</p></section><section><h3>أمي وأبوي</h3><p>في فرح الأولاد انثروا الفلوس مع الزغاريط.</p></section><section><h3>العريس والعروس</h3><p>زفتك أحلى مع مطر الريال على الشاشة.</p></section></div></div>
+<div class="stage" id="stage"><button class="x" id="x" aria-label="Close">✕</button><div class="hint">Swipe the note · tap the screen for Auto and speed</div><div class="count" id="cnt"></div><div class="panel" id="panel"><div class="seg"><button id="mAuto">Auto</button><button id="mMan" class="act">Manual</button></div><div class="tip">Auto: notes fall by themselves<br>Manual: swipe the note yourself</div><div class="spd"><button id="sMinus" aria-label="Slower">−</button><span id="sVal">1x</span><button id="sPlus" aria-label="Faster">+</button></div><div class="ph">Speed</div></div></div>
+<script>window.CC="SA"</script><script src="app.js"></script>
+<style>.slot{rotate:var(--r,0deg)}</style><script>
+(function(){
+var st=document.getElementById("stage"),au=document.getElementById("mAuto"),mn=document.getElementById("mMan");
+if(!st||!au)return;
+var deg=0,on=false;
+function apply(){st.style.setProperty("--r",(au.classList.contains("act")?deg:0)+"deg")}
+function tilt(e){
+ if(e.beta===null||e.gamma===null)return;
+ var b=e.beta*Math.PI/180,g=e.gamma*Math.PI/180,x=Math.cos(b)*Math.sin(g),y=-Math.sin(b);
+ if(Math.hypot(x,y)<0.45)return;
+ var a=(screen.orientation&&screen.orientation.angle)||window.orientation||0;
+ var r=Math.atan2(-x,-y)*180/Math.PI-a;
+ r=((r%360)+540)%360-180;
+ var d=((deg-r)%360+540)%360-180;
+ if(Math.abs(d)>55){deg=Math.round(r/90)*90;apply()}
+}
+function listen(){if(!on){on=true;window.addEventListener("deviceorientation",tilt)}}
+au.addEventListener("click",function(){
+ var D=window.DeviceOrientationEvent;
+ if(!D)return apply();
+ listen();
+ if(D.requestPermission)D.requestPermission().catch(function(){});
+ apply();
+});
+if(mn)mn.addEventListener("click",apply);
+new MutationObserver(apply).observe(au,{attributes:true});
+})();
+</script></body>
+</html>
